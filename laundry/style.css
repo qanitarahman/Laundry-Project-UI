@@ -1,0 +1,14 @@
+/*
+ * ═══════════════════════════════════════════
+ *  FRESHWASH — style.css
+ *  Entry point untuk halaman user/publik.
+ *  Semua token & komponen diimport dari
+ *  design-system/.
+ * ═══════════════════════════════════════════
+ */
+
+@import './design-system/tokens.css';
+@import './design-system/base.css';
+@import './design-system/components.css';
+@import './design-system/layout.css';
+@import './design-system/responsive.css';

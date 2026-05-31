@@ -1,0 +1,137 @@
+/*
+ * ═══════════════════════════════════════════
+ *  FRESHWASH DESIGN SYSTEM — TOKENS
+ *  Single source of truth untuk semua nilai
+ *  desain: warna, tipografi, spacing, dll.
+ * ═══════════════════════════════════════════
+ */
+
+:root {
+
+    /* ── COLOR PALETTE ── */
+
+    /* Primary — Blue */
+    --color-primary:        #2563eb;
+    --color-primary-dark:   #1d4ed8;
+    --color-primary-light:  #eff6ff;
+    --color-primary-mid:    #bfdbfe;
+
+    /* Semantic — Status */
+    --color-success:        #166534;
+    --color-success-bg:     #dcfce7;
+    --color-success-hover:  #bbf7d0;
+
+    --color-warning:        #854d0e;
+    --color-warning-bg:     #fef9c3;
+
+    --color-danger:         #991b1b;
+    --color-danger-bg:      #fee2e2;
+    --color-danger-hover:   #fecaca;
+
+    --color-orange:         #9a3412;
+    --color-orange-bg:      #ffedd5;
+
+    /* Neutral */
+    --color-text:           #1e293b;
+    --color-muted:          #64748b;
+    --color-border:         #e2e8f0;
+    --color-bg:             #f8fafc;
+    --color-white:          #ffffff;
+
+    /* Dark (admin sidebar) */
+    --color-dark:           #0f172a;
+    --color-dark-muted:     #94a3b8;
+    --color-dark-border:    rgba(255,255,255,0.08);
+    --color-dark-hover:     rgba(255,255,255,0.06);
+
+    /* Alias pendek — backward compat dengan style.css lama */
+    --blue:     var(--color-primary);
+    --blue-d:   var(--color-primary-dark);
+    --blue-l:   var(--color-primary-light);
+    --blue-m:   var(--color-primary-mid);
+    --text:     var(--color-text);
+    --muted:    var(--color-muted);
+    --border:   var(--color-border);
+    --bg:       var(--color-bg);
+    --white:    var(--color-white);
+
+    /* ── TYPOGRAPHY ── */
+    --font-family:          'Inter', sans-serif;
+    --font-size-xs:         11px;
+    --font-size-sm:         12px;
+    --font-size-base:       14px;
+    --font-size-md:         15px;
+    --font-size-lg:         16px;
+    --font-size-xl:         18px;
+    --font-size-2xl:        20px;
+    --font-size-3xl:        24px;
+    --font-size-4xl:        32px;
+    --font-size-hero:       52px;
+
+    --font-weight-normal:   400;
+    --font-weight-medium:   500;
+    --font-weight-semibold: 600;
+    --font-weight-bold:     700;
+    --font-weight-black:    800;
+
+    --line-height-base:     1.6;
+    --letter-spacing-label: 0.05em;
+    --letter-spacing-tag:   0.06em;
+    --letter-spacing-section: 0.08em;
+
+    /* ── SPACING ── */
+    --space-1:   4px;
+    --space-2:   8px;
+    --space-3:   12px;
+    --space-4:   16px;
+    --space-5:   20px;
+    --space-6:   24px;
+    --space-7:   28px;
+    --space-8:   32px;
+    --space-9:   36px;
+    --space-10:  40px;
+    --space-12:  48px;
+    --space-16:  64px;
+    --space-18:  72px;
+
+    /* ── SIZING ── */
+    --size-icon-sm:     36px;
+    --size-icon-md:     42px;
+    --size-icon-lg:     48px;
+    --size-icon-xl:     60px;
+    --size-avatar:      34px;
+    --size-nav-height:  64px;
+    --size-topbar-height: 60px;
+    --size-sidebar-width: 240px;
+    --size-container:   1100px;
+
+    /* ── BORDER RADIUS ── */
+    --radius-sm:    7px;
+    --radius-md:    8px;
+    --radius-lg:    12px;
+    --radius-xl:    16px;
+    --radius-2xl:   20px;
+    --radius-full:  9999px;
+
+    /* Alias */
+    --radius:       var(--radius-lg);
+
+    /* ── SHADOWS ── */
+    --shadow-sm:    0 1px 8px rgba(0,0,0,0.06);
+    --shadow:       0 4px 24px rgba(37,99,235,0.08);
+    --shadow-md:    0 6px 20px rgba(37,99,235,0.3);
+    --shadow-lg:    0 12px 40px rgba(37,99,235,0.15);
+    --shadow-xl:    0 16px 48px rgba(37,99,235,0.12);
+    --shadow-modal: 0 24px 60px rgba(0,0,0,0.2);
+    --shadow-tab:   0 2px 8px rgba(0,0,0,0.08);
+
+    /* ── TRANSITIONS ── */
+    --transition-fast:  all 0.2s;
+    --transition-base:  all 0.2s ease;
+    --transition-width: width 0.4s;
+
+    /* ── Z-INDEX ── */
+    --z-sticky:  50;
+    --z-nav:     100;
+    --z-modal:   200;
+}
