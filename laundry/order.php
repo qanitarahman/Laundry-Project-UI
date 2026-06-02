@@ -32,7 +32,18 @@ $nama = htmlspecialchars($_SESSION['nama'] ?? 'Pengguna');
         /* Desktop layout */
         .dash-layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
         .order-main { padding: 36px 40px; min-width: 0; }
-        .dash-topbar { display: none; }
+        .dash-topbar {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 0 16px;
+            height: 52px;
+            border-bottom: 1px solid var(--border);
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 49;
+        }
 
         .order-page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
 
@@ -67,6 +78,82 @@ $nama = htmlspecialchars($_SESSION['nama'] ?? 'Pengguna');
 
         .step-label-header { font-size: 15px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
         .step-num { width: 24px; height: 24px; background: var(--blue); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+        /* ── MOBILE ── */
+        @media (max-width: 768px) {
+
+            /* Layout */
+            .dash-layout { grid-template-columns: 1fr; }
+            .dash-layout > .sidebar {
+                position: fixed;
+                top: 0; left: -260px;
+                width: 240px; height: 100vh;
+                z-index: 150;
+                transition: left 0.28s ease;
+            }
+            .dash-layout > .sidebar.open {
+                left: 0;
+                box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+            }
+
+            /* Topbar & main padding */
+            .dash-topbar {
+                display: flex !important;
+                margin: -16px -16px 16px -16px;
+            }
+            .order-main { padding: 16px; }
+
+            /* Page header */
+            .order-page-header { margin-bottom: 16px; padding-top: 20px; }
+            .order-page-header h1 { font-size: 20px !important; }
+
+            /* Form & summary: stack jadi 1 kolom */
+            .order-body {
+                grid-template-columns: 1fr !important;
+                gap: 16px;
+            }
+
+            /* Summary naik ke atas */
+            .order-summary-col {
+                position: static !important;
+                order: -1;
+            }
+
+            /* Summary card compact */
+            .summary-card { padding: 16px; }
+            .summary-title { font-size: 14px; margin-bottom: 12px; padding-bottom: 12px; }
+            .summary-row { font-size: 13px; padding: 6px 0; }
+            .summary-total-value { font-size: 18px; }
+
+            /* Card padding */
+            .card { padding: 16px !important; }
+
+            /* Service options: 3 kolom tetap tapi lebih compact */
+            .service-options {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 8px;
+            }
+            .service-opt { padding: 12px 8px; }
+            .service-opt-icon { font-size: 22px; margin-bottom: 6px; }
+            .service-opt-name { font-size: 12px; }
+            .service-opt-price { font-size: 10px; }
+
+            /* Form row: 2 kolom di mobile masih oke, tapi form group lebih compact */
+            .form-row { gap: 10px; }
+            .form-group { margin-bottom: 12px; }
+
+            /* Tombol submit mobile */
+            .order-submit-mobile {
+                font-size: 15px !important;
+                padding: 14px !important;
+            }
+        }
+
+        /* XS: 480px ke bawah */
+        @media (max-width: 480px) {
+            .service-options { grid-template-columns: 1fr !important; gap: 8px; }
+            .form-row { grid-template-columns: 1fr !important; }
+        }
     </style>
 </head>
 <body>

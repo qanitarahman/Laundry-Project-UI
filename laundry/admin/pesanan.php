@@ -8,7 +8,94 @@ requireAdmin('../login.php');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pesanan — FreshWash Admin</title>
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin.css?v=4">
+    <style>
+    /* ── PESANAN MOBILE ── */
+    @media (max-width: 768px) {
+
+        .admin-layout { grid-template-columns: 1fr; }
+
+        .admin-layout > .sidebar {
+            position: fixed;
+            top: 0; left: -260px;
+            width: 240px; height: 100vh;
+            z-index: 150;
+            transition: left 0.28s ease;
+        }
+        .admin-layout > .sidebar.open {
+            left: 0;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+        }
+
+        .topbar { padding: 0 16px; }
+        .topbar .nav-hamburger { display: flex; }
+        .topbar-date { display: none; }
+        .page-body { padding: 16px; }
+
+        /* Filter area: stack vertikal */
+        .pesanan-filter-area {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+            margin-bottom: 16px !important;
+        }
+
+        /* Scroll container untuk tabs */
+        .filter-tabs-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            /* padding kanan agar tab terakhir tidak mepet */
+            padding-bottom: 4px;
+            /* negative margin trick agar scroll area full width */
+            margin-left: -16px;
+            margin-right: -16px;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+        .filter-tabs-scroll::-webkit-scrollbar { display: none; }
+
+        /* Inner wrapper: flex nowrap */
+        .filter-tabs-inner {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            width: max-content;
+            /* padding kanan ekstra agar tab terakhir kelihatan penuh */
+            padding-right: 16px;
+        }
+
+        /* Search full width */
+        .pesanan-filter-area .search-input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Table scroll */
+        .table-card { overflow: hidden; border-radius: 12px; }
+        .table-card .table-scroll-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-card .table-scroll-wrap table {
+            min-width: 600px;
+        }
+        thead th { padding: 10px 14px; font-size: 10px; }
+        tbody td { padding: 10px 14px; font-size: 13px; }
+
+        /* Modal bottom sheet */
+        .modal-overlay { align-items: flex-end; }
+        .modal {
+            border-radius: 16px 16px 0 0;
+            padding: 24px 20px 28px;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-footer { flex-direction: column-reverse; gap: 8px; }
+        .modal-footer .btn { width: 100%; justify-content: center; }
+    }
+    </style>
 </head>
 <body>
 
@@ -20,7 +107,7 @@ requireAdmin('../login.php');
 
     <div class="main-content">
         <div class="topbar">
-            <div style="display:flex;align-items:center;gap:12px">
+            <div class="topbar-left">
                 <button class="nav-hamburger" id="adminHamburger" aria-label="Menu">
                     <span></span><span></span><span></span>
                 </button>
@@ -34,16 +121,18 @@ requireAdmin('../login.php');
         <div class="page-body">
 
             <!-- FILTER TABS -->
-            <div class="pesanan-filter-area" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
-                <div style="display:flex;gap:8px;flex-wrap:wrap" id="filterTabs">
-                    <button class="filter-tab active" onclick="filterTab(this,'semua')">Semua <span class="badge badge-gray" style="margin-left:4px">42</span></button>
-                    <button class="filter-tab" onclick="filterTab(this,'baru')">Baru Masuk <span class="badge badge-gray" style="margin-left:4px">6</span></button>
-                    <button class="filter-tab" onclick="filterTab(this,'dicuci')">Dicuci <span class="badge badge-blue" style="margin-left:4px">8</span></button>
-                    <button class="filter-tab" onclick="filterTab(this,'dijemur')">Dijemur <span class="badge badge-orange" style="margin-left:4px">5</span></button>
-                    <button class="filter-tab" onclick="filterTab(this,'disetrika')">Disetrika <span class="badge badge-yellow" style="margin-left:4px">4</span></button>
-                    <button class="filter-tab" onclick="filterTab(this,'selesai')">Selesai <span class="badge badge-green" style="margin-left:4px">19</span></button>
+            <div class="pesanan-filter-area" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px">
+                <div class="filter-tabs-scroll">
+                    <div class="filter-tabs-inner" id="filterTabs">
+                        <button class="filter-tab active" onclick="filterTab(this,'semua')">Semua <span class="badge badge-gray" style="margin-left:4px">42</span></button>
+                        <button class="filter-tab" onclick="filterTab(this,'baru')">Baru Masuk <span class="badge badge-gray" style="margin-left:4px">6</span></button>
+                        <button class="filter-tab" onclick="filterTab(this,'dicuci')">Dicuci <span class="badge badge-blue" style="margin-left:4px">8</span></button>
+                        <button class="filter-tab" onclick="filterTab(this,'dijemur')">Dijemur <span class="badge badge-orange" style="margin-left:4px">5</span></button>
+                        <button class="filter-tab" onclick="filterTab(this,'disetrika')">Disetrika <span class="badge badge-yellow" style="margin-left:4px">4</span></button>
+                        <button class="filter-tab" onclick="filterTab(this,'selesai')">Selesai <span class="badge badge-green" style="margin-left:4px">19</span></button>
+                    </div>
                 </div>
-                <div class="search-input">
+                <div class="search-input" style="flex-shrink:0;width:220px">
                     <span>🔍</span>
                     <input type="text" placeholder="Cari pesanan atau pelanggan..." oninput="cariPesanan(this.value)">
                 </div>
@@ -311,12 +400,7 @@ function closeModalDirect() {
     function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('open'); hamburger.classList.remove('open'); }
     if (hamburger) hamburger.addEventListener('click', openSidebar);
     if (overlay)   overlay.addEventListener('click', closeSidebar);
-    function checkBreakpoint() {
-        hamburger.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
-        if (window.innerWidth > 768) closeSidebar();
-    }
-    checkBreakpoint();
-    window.addEventListener('resize', checkBreakpoint);
+    window.addEventListener('resize', () => { if (window.innerWidth > 768) closeSidebar(); });
 })();
 </script>
 </body>

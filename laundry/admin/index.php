@@ -8,7 +8,150 @@ requireAdmin('../login.php');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin — FreshWash</title>
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin.css?v=4">
+    <style>
+    /* ── DASHBOARD ADMIN MOBILE ── */
+    @media (max-width: 768px) {
+
+        /* Layout utama: sidebar hilang dari grid */
+        .admin-layout {
+            grid-template-columns: 1fr;
+        }
+
+        /* Sidebar offcanvas */
+        .admin-layout > .sidebar {
+            position: fixed;
+            top: 0;
+            left: -260px;
+            width: 240px;
+            height: 100vh;
+            z-index: 150;
+            transition: left 0.28s ease;
+        }
+        .admin-layout > .sidebar.open {
+            left: 0;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+        }
+        .sidebar-overlay.open { display: block; }
+
+        /* Topbar */
+        .topbar {
+            padding: 0 16px;
+        }
+        .topbar .nav-hamburger {
+            display: flex;
+        }
+        .topbar-date { display: none; }
+
+        /* Page body */
+        .page-body {
+            padding: 16px;
+        }
+
+        /* Stat cards: 2x2 grid, equal height */
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .stats-grid .stat-card {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            min-height: 110px;
+        }
+        .stats-grid .stat-card-top {
+            min-height: 40px;
+            margin-bottom: 8px;
+        }
+        .stats-grid .stat-icon {
+            width: 34px;
+            height: 34px;
+            font-size: 15px;
+            border-radius: 8px;
+        }
+        .stats-grid .stat-value {
+            font-size: 20px;
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .stats-grid .stat-label {
+            font-size: 11px;
+            line-height: 1.4;
+            margin-top: 4px;
+        }
+        .stats-grid .stat-change {
+            font-size: 10px;
+            padding: 2px 5px;
+        }
+
+        /* Dash grid: stack vertikal */
+        .admin-dash-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        /* Table card: biarkan melebar, container yang scroll */
+        .table-card {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        .table-card .table-scroll-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-card .table-scroll-wrap table {
+            min-width: 500px;
+            width: 100%;
+        }
+
+        /* Table header stack */
+        .table-header {
+            flex-direction: row;
+            align-items: center;
+            padding: 14px 16px;
+            gap: 8px;
+        }
+        .table-header .table-title {
+            font-size: 14px;
+        }
+        .table-header .btn-sm {
+            font-size: 12px;
+            padding: 6px 12px;
+            white-space: nowrap;
+        }
+        thead th {
+            padding: 10px 14px;
+            font-size: 10px;
+        }
+        tbody td {
+            padding: 10px 14px;
+            font-size: 13px;
+        }
+
+        /* Modal: bottom sheet */
+        .modal-overlay {
+            align-items: flex-end;
+        }
+        .modal {
+            border-radius: 16px 16px 0 0;
+            padding: 24px 20px 28px;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-footer {
+            flex-direction: column-reverse;
+            gap: 8px;
+        }
+        .modal-footer .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+    </style>
 </head>
 <body>
 

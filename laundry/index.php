@@ -134,7 +134,7 @@ $isAdmin  = $loggedIn && ($_SESSION['role'] ?? '') === 'admin';
 </section>
 
 <!-- QUICK TRACKING -->
-<div style="padding: 0 40px;">
+<div class="tracking-box-wrap">
     <div class="tracking-box">
         <h3>🔍 Cek Status Cucian Tanpa Login</h3>
         <div class="tracking-input-row">
